@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<label>Full Name</label>
+<input id="name" placeholder="John Doe" />
+
+
+<label>Email</label>
+<input id="email" placeholder="john@email.com" />
+
+
+<label>Phone</label>
+<input id="phone" placeholder="+91 9876543210" />
+
+
+<label>Professional Summary</label>
+<textarea id="summary" rows="3"></textarea>
+
+
+<label>Experience</label>
+<textarea id="experience" rows="4"></textarea>
+
+
+<label>Education</label>
+<textarea id="education" rows="3"></textarea>
+
+
+<label>Skills</label>
+<input id="skills" placeholder="Sales, Marketing, Excel" />
+
+
+<button onclick="generateResume()">Update Resume</button>
+<button class="secondary" onclick="downloadPDF()">Download PDF</button>
+</div>
+
+
+<div class="card resume template-modern" id="resume">
+<h1 id="rName">Your Name</h1>
+<p id="rContact">Email | Phone</p>
+
+
+<h3>Summary</h3>
+<p id="rSummary"></p>
+
+
+<h3>Experience</h3>
+<p id="rExperience"></p>
+
+
+<h3>Education</h3>
+<p id="rEducation"></p>
+
+
+<h3>Skills</h3>
+<p id="rSkills"></p>
+</div>
+
+
+</div>
+
+
+<footer>
+© 2026 Free Resume Builder • No Login • No Payment
+</footer>
+
+
+<script>
+function generateResume(){
+rName.innerText = name.value || 'Your Name';
+rContact.innerText = (email.value || 'Email') + ' | ' + (phone.value || 'Phone');
+rSummary.innerText = summary.value;
+rExperience.innerText = experience.value;
+rEducation.innerText = education.value;
+rSkills.innerText = skills.value;
+}
+
+
+function changeTemplate(){
+resume.className = 'card resume ' + template.value;
+}
+
+
+function downloadPDF(){
+window.print();
+}
+</script>
+
+
+</body>
+</html>
